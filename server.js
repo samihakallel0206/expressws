@@ -9,15 +9,9 @@ app.set("view engine", "ejs");
 //middleware pour le style css et les images qui sont static
 app.use(express.static("public"));
 //middleware personnalisé
-function verif(req, res, next) {
-  const temoin = true;
-  if (temoin) {
-    next();
-  } else {
-    res.render("erreur");
-  }
-}
+
 //utiliser le middelware pour toutes les routes
+const verif = require("./middleware/verif");
 app.use(verif);
 
 const utilisateurs = [
